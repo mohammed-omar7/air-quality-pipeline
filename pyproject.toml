@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aqpipe"
+version = "0.1.0"
+description = "End-to-end data pipeline for city air quality: ingest, validate, model, serve"
+requires-python = ">=3.10"
+dependencies = [
+    "dbt-duckdb",
+    "duckdb",
+    "prefect",
+    "fastapi>=0.139,<0.159",
+    "starlette",
+    "uvicorn[standard]",
+    "pydantic",
+    "requests",
+    "PyYAML",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "api/tests"]
