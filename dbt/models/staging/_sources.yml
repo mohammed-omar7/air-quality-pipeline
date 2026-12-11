@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Append-only landing tables written by `python -m aqpipe.load`. One row per
+      landed file per city. Nothing here is ever updated or deleted, so the raw
+      layer can always be replayed.
+    schema: raw
+    tables:
+      - name: air_quality_payloads
+        description: Open-Meteo air-quality responses, one JSON document per city per run.
+        loaded_at_field: fetched_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+          error_after: {count: 72, period: hour}
+        columns:
+          - name: ingestion_id
+            data_tests: [not_null]
+          - name: city_slug
+            data_tests: [not_null]
+          - name: payload
+            data_tests: [not_null]
+      - name: weather_payloads
+        description: Open-Meteo weather responses, one JSON document per city per run.
+        loaded_at_field: fetched_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+          error_after: {count: 72, period: hour}
+        columns:
+          - name: ingestion_id
+            data_tests: [not_null]
+          - name: city_slug
+            data_tests: [not_null]
+          - name: payload
+            data_tests: [not_null]
