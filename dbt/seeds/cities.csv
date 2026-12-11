@@ -1,0 +1,5 @@
+city_key,city_slug,city_name,country_code,latitude,longitude,timezone
+1,cairo,Cairo,EG,30.0444,31.2357,Africa/Cairo
+2,alexandria,Alexandria,EG,31.2001,29.9187,Africa/Cairo
+3,riyadh,Riyadh,SA,24.7136,46.6753,Asia/Riyadh
+4,dubai,Dubai,AE,25.2048,55.2708,Asia/Dubai
