@@ -1,0 +1,23 @@
+# docker compose run --rm pipeline   # one full run: ingest -> validate -> load -> dbt
+# docker compose up api              # the API on http://127.0.0.1:8000/docs
+#
+# DuckDB allows one writer at a time, so the API is started only after the
+# pipeline run has finished. With the Postgres profile in dbt/profiles.yml that
+# ordering requirement disappears.
+services:
+  pipeline:
+    build: .
+    command: ["python", "-m", "flows.daily_pipeline"]
+    volumes:
+      - ./data:/app/data
+
+  api:
+    build: .
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
