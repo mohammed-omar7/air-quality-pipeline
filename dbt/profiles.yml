@@ -1,0 +1,21 @@
+# Connection profiles. `dev` is what the pipeline uses by default.
+# The postgres block is commented out on purpose: it is the swap you would make
+# in production, and nothing in the models is DuckDB-specific SQL.
+air_quality:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('AQPIPE_DB_PATH', '../data/warehouse.duckdb') }}"
+      schema: main
+      threads: 2
+
+    # postgres:
+    #   type: postgres
+    #   host: "{{ env_var('PGHOST', 'localhost') }}"
+    #   port: 5432
+    #   user: "{{ env_var('PGUSER', 'aqpipe') }}"
+    #   password: "{{ env_var('PGPASSWORD') }}"
+    #   dbname: "{{ env_var('PGDATABASE', 'air_quality') }}"
+    #   schema: analytics
+    #   threads: 4
