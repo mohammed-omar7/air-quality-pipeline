@@ -1,0 +1,32 @@
+name: air_quality
+version: "1.0.0"
+profile: air_quality
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "logs", "dbt_packages"]
+
+models:
+  air_quality:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  air_quality:
+    cities:
+      +column_types:
+        city_key: integer
+        latitude: double
+        longitude: double
