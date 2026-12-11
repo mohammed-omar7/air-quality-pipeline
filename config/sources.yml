@@ -1,0 +1,30 @@
+# Data collection design: what we collect, from where, how often, and at what grain.
+# One entry per upstream source. Adding a source means adding an entry here plus a
+# staging model in dbt/models/staging; nothing else in the pipeline hardcodes it.
+project:
+  past_days: 30                 # rolling window re-collected on every daily run
+  request_timeout_seconds: 30
+  max_retries: 3
+  retry_backoff_seconds: 5
+
+sources:
+  air_quality:
+    upstream: open-meteo-air-quality
+    endpoint: https://air-quality-api.open-meteo.com/v1/air-quality
+    hourly: [pm10, pm2_5, carbon_monoxide, nitrogen_dioxide, sulphur_dioxide, ozone, european_aqi, us_aqi]
+    timezone: UTC
+    grain: one row per city per hour
+    note: >
+      Modelled pollutant concentrations (CAMS Europe ensemble, interpolated to the
+      requested coordinate), not a physical sensor reading. Free, no API key,
+      hourly, history available. Good enough to build and test a pipeline on;
+      a production air-quality feed would be station data.
+  weather:
+    upstream: open-meteo-forecast
+    endpoint: https://api.open-meteo.com/v1/forecast
+    hourly: [temperature_2m, relative_humidity_2m, precipitation, wind_speed_10m, wind_direction_10m, surface_pressure, cloud_cover]
+    timezone: UTC
+    grain: one row per city per hour
+    note: >
+      Recent observations plus forecast hours from the same key-free endpoint.
+      We ask for past_days only, so the payload is history, not a forecast.
